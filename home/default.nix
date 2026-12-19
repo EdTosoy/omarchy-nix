@@ -8,6 +8,7 @@
 
   imports = [
     ./programs/packages.nix
+    ./programs/shell.nix
   ];
 
   programs.home-manager.enable = true;
