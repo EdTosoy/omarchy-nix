@@ -9,6 +9,8 @@
   imports = [
     ./programs/packages.nix
     ./programs/shell.nix
+    ./programs/neovim.nix
+    ./programs/aliases.nix
   ];
 
   programs.home-manager.enable = true;
