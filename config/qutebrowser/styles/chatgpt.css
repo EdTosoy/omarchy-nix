@@ -1,0 +1,4 @@
+/* Hide ChatGPT composer promotional aside */
+aside:has(button[aria-label="Dismiss ChatGPT beacon banner"]) {
+  display: none !important;
+}

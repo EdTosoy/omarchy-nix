@@ -1,0 +1,22 @@
+/* ~/.config/qutebrowser/userstyles/messenger.css */
+
+/* Hide the top nav bar on Messenger */
+[aria-label="New message"],
+a[aria-label*="Facebook"] {
+  display: none !important;
+}
+
+/* Or nuke the whole outer container — target by role+structure */
+div:has(> div > a[aria-label*="Facebook"]) {
+  display: none !important;
+}
+
+/* Hide nav icons bar (Chats, Marketplace, Requests, Archive) */
+.xb57i2i.x1q594ok.x5lxg6s {
+  display: none !important;
+}
+
+/* Hide "Expand inbox sidebar" button */
+[aria-label="Expand inbox sidebar"] {
+  display: none !important;
+}

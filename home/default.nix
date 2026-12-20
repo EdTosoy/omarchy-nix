@@ -11,6 +11,8 @@
     ./programs/shell.nix
     ./programs/neovim.nix
     ./programs/aliases.nix
+    ./programs/tmux.nix
+    ./programs/qutebrowser.nix
     ./xkb.nix
     ./hyprland.nix
     ./cursor.nix

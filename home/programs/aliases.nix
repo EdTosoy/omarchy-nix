@@ -90,7 +90,7 @@
     alias ls='eza --icons'
     alias ll='eza -al --icons'
     alias la='eza -A --icons'
-    alias ts='tmux new-session -s'
+    alias ts='tmux-sessionizer'
     alias tks='tmux kill-server'
   '';
 }

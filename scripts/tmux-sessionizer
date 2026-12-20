@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+search_dirs=(
+  "$HOME/projects"
+  "$HOME/dev-config"
+)
+
+projects=()
+
+for dir in "${search_dirs[@]}"; do
+  [[ -d "$dir" ]] || continue
+
+  while IFS= read -r project; do
+    projects+=("$project")
+  done < <(
+    find "$dir" -mindepth 1 -maxdepth 2 \
+      \( -name '.*' -o -name node_modules -o -name .venv \
+         -o -name vendor -o -name dist -o -name build \
+         -o -name .cache \) -prune \
+      -o -type d -print
+  )
+done
+
+if [[ ${#projects[@]} -eq 0 ]]; then
+  echo "No projects found."
+  exit 1
+fi
+
+selected=$(
+  printf '%s\n' "${projects[@]}" |
+    sort -u |
+    fzf --prompt="Project > " --height=60% --reverse
+) || exit 0
+
+selected=$(realpath "$selected")
+relative="${selected#"$HOME"/}"
+
+# Readable name + path hash to prevent collisions.
+safe_name=$(printf '%s' "$relative" | sed 's/[^[:alnum:]_-]/-/g')
+path_hash=$(printf '%s' "$selected" | sha256sum | cut -c1-8)
+session_name="${safe_name}-${path_hash}"
+
+if ! tmux has-session -t "=$session_name" 2>/dev/null; then
+  tmux new-session -d -s "$session_name" -c "$selected"
+fi
+
+if [[ -n "${TMUX:-}" ]]; then
+  tmux switch-client -t "=$session_name"
+else
+  tmux attach-session -t "=$session_name"
+fi
