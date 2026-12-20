@@ -11,6 +11,7 @@
     ./programs/shell.nix
     ./programs/neovim.nix
     ./programs/aliases.nix
+    ./xkb.nix
   ];
 
   programs.home-manager.enable = true;
