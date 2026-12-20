@@ -1,10 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
-  home.file.".config/nvim" = {
-    source = ../../nvim;
-    recursive = true;
-  };
+  home.file.".config/nvim".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/projects/omarchy-nix/nvim";
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -12,7 +11,6 @@
   };
 
   home.packages = with pkgs; [
-    # Language servers
     typescript
     typescript-language-server
     vscode-langservers-extracted
@@ -29,7 +27,6 @@
     docker-compose-language-service
     prisma-language-server
 
-    # Formatters and utilities
     prettierd
     stylua
     nixfmt

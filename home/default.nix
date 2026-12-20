@@ -12,6 +12,8 @@
     ./programs/neovim.nix
     ./programs/aliases.nix
     ./xkb.nix
+    ./hyprland.nix
+    ./cursor.nix
   ];
 
   programs.home-manager.enable = true;

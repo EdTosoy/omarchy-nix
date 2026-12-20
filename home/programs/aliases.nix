@@ -3,12 +3,14 @@
 {
   home.file.".config/omarchy-nix/aliases.sh".text = ''
     # General
-    alias btw='echo I use nixos, btw'
     alias nix-clean='sudo nix-collect-garbage -d'
+    alias nrs='home-manager switch --flake "$HOME/projects/omarchy-nix#jie"'
 
     # Git
     alias gs='git status'
-    alias gaa='git add .'
+    ga() {
+      git add .
+    }
     alias gc='git commit -m'
     alias gp='git push'
     alias gpff='git pull --ff-only'
@@ -88,6 +90,7 @@
     alias ls='eza --icons'
     alias ll='eza -al --icons'
     alias la='eza -A --icons'
+    alias ts='tmux new-session -s'
     alias tks='tmux kill-server'
   '';
 }
