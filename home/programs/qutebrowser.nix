@@ -8,7 +8,7 @@
   home.file.".config/qutebrowser/config.py".source =
     ../../config/qutebrowser/config.py;
 
-  home.file.".config/qutebrowser/greasemonkey".source =
+  home.file.".local/share/qutebrowser-clean/data/greasemonkey".source =
     ../../config/qutebrowser/greasemonkey;
 
   home.file.".config/qutebrowser/styles".source =

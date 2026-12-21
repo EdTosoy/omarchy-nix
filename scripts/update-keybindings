@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+OUTPUT="$ROOT/KEYBINDINGS.md"
+
+{
+  cat <<'HEADER'
+# Keybindings
+
+Personal Omarchy + Hyprland keybindings.
+
+Generated from the active Omarchy configuration using:
+
+`omarchy menu keybindings --print`
+
+Regenerate this document after changing keybindings:
+
+`./scripts/update-keybindings`
+
+HEADER
+
+  omarchy menu keybindings --print
+} > "$OUTPUT"
+
+echo "Updated $OUTPUT"
