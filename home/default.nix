@@ -13,6 +13,7 @@
     ./programs/aliases.nix
     ./programs/tmux.nix
     ./programs/qutebrowser.nix
+    ./programs/hidden-apps.nix
     ./xkb.nix
     ./hyprland.nix
     ./cursor.nix

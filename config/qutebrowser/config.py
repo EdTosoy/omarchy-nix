@@ -230,11 +230,27 @@ c.fonts.web.size.default_fixed = 14
 c.fonts.web.size.minimum = 10
 
 # -------------------------
+# -------------------------
 # Status bar
 # -------------------------
+
 c.statusbar.show = "always"
-c.statusbar.padding = {"top": 3, "bottom": 3, "left": 6, "right": 6}
-c.statusbar.widgets = ["keypress", "url", "scroll", "history", "tabs", "progress"]
+c.statusbar.padding = {
+    "top": 1,
+    "bottom": 1,
+    "left": 6,
+    "right": 6,
+}
+c.statusbar.widgets = [
+    "keypress",
+    "url",
+    "scroll",
+    "history",
+    "tabs",
+    "progress",
+]
+
+c.fonts.statusbar = "11pt default_family"
 
 # -------------------------
 # Session / window restore
@@ -407,10 +423,13 @@ c.content.blocking.adblock.lists = [
 # -------------------------
 config.set("content.headers.custom", {"Upgrade-Insecure-Requests": "1"})
 
-config.set("content.user_stylesheets", [
-    "~/.config/qutebrowser/styles/messenger.css",
-    "~/.config/qutebrowser/styles/chatgpt.css",
-])
+config.set(
+    "content.user_stylesheets",
+    [
+        "~/.config/qutebrowser/styles/messenger.css",
+        "~/.config/qutebrowser/styles/chatgpt.css",
+    ],
+)
 
 
 # -------------------------
@@ -427,3 +446,7 @@ def block_youtube_shorts(info: interceptor.Request):
         new_url.setQuery("")
         new_url.setFragment("")
         info.redirect(new_url)
+
+
+# Smaller status bar font
+c.fonts.statusbar = "11pt default_family"
