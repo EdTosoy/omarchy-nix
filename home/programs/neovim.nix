@@ -15,6 +15,7 @@
     typescript-language-server
     vscode-langservers-extracted
     angular-language-server
+    tailwindcss-language-server
     lua-language-server
     nil
     gopls
