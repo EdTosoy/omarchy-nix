@@ -12,6 +12,7 @@
     ./programs/neovim.nix
     ./programs/aliases.nix
     ./programs/tmux.nix
+    ./programs/ghostty.nix
     ./programs/qutebrowser.nix
     ./programs/hidden-apps.nix
     ./xkb.nix
