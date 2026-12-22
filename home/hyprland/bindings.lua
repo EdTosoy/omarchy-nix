@@ -1,5 +1,3 @@
--- Sway-inspired window management on Omarchy.
-
 -- Directional focus.
 o.rebind("SUPER + H", "Focus left window", hl.dsp.focus({ direction = "l" }))
 o.rebind("SUPER + J", "Focus down window", hl.dsp.focus({ direction = "d" }))
@@ -13,10 +11,30 @@ o.rebind("SUPER + SHIFT + K", "Move window up", hl.dsp.window.move({ direction =
 o.rebind("SUPER + SHIFT + L", "Move window right", hl.dsp.window.move({ direction = "r" }))
 
 -- Resize windows.
-o.rebind("SUPER + CTRL + H", "Shrink window width", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
-o.rebind("SUPER + CTRL + L", "Expand window width", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
-o.rebind("SUPER + CTRL + J", "Expand window height", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
-o.rebind("SUPER + CTRL + K", "Shrink window height", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+o.rebind(
+	"SUPER + CTRL + H",
+	"Shrink window width",
+	hl.dsp.window.resize({ x = -20, y = 0, relative = true }),
+	{ repeating = true }
+)
+o.rebind(
+	"SUPER + CTRL + L",
+	"Expand window width",
+	hl.dsp.window.resize({ x = 20, y = 0, relative = true }),
+	{ repeating = true }
+)
+o.rebind(
+	"SUPER + CTRL + J",
+	"Expand window height",
+	hl.dsp.window.resize({ x = 0, y = 20, relative = true }),
+	{ repeating = true }
+)
+o.rebind(
+	"SUPER + CTRL + K",
+	"Shrink window height",
+	hl.dsp.window.resize({ x = 0, y = -20, relative = true }),
+	{ repeating = true }
+)
 
 -- Toggle Dwindle split direction.
 o.rebind("SUPER + ALT + V", "Toggle split direction", hl.dsp.layout("togglesplit"))

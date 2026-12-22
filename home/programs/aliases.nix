@@ -3,14 +3,13 @@
 {
   home.file.".config/omarchy-nix/aliases.sh".text = ''
     # General
-    alias nix-clean='sudo nix-collect-garbage -d'
+    alias nix-clean='sudo "$(command -v nix-collect-garbage)"'
+    alias nix-clean-all='sudo "$(command -v nix-collect-garbage)" -d'
     alias nrs='home-manager switch --flake "$HOME/projects/omarchy-nix#jie"'
 
     # Git
     alias gs='git status'
-    ga() {
-      git add .
-    }
+    ga() { git add .; }
     alias gc='git commit -m'
     alias gp='git push'
     alias gpff='git pull --ff-only'
