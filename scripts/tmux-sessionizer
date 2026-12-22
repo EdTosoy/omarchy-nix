@@ -1,52 +1,39 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-search_dirs=(
-  "$HOME/projects"
-  "$HOME/dev-config"
-)
-
-projects=()
-
-for dir in "${search_dirs[@]}"; do
-  [[ -d "$dir" ]] || continue
-
-  while IFS= read -r project; do
-    projects+=("$project")
-  done < <(
-    find "$dir" -mindepth 1 -maxdepth 2 \
-      \( -name '.*' -o -name node_modules -o -name .venv \
-         -o -name vendor -o -name dist -o -name build \
-         -o -name .cache \) -prune \
-      -o -type d -print
-  )
-done
-
-if [[ ${#projects[@]} -eq 0 ]]; then
-  echo "No projects found."
-  exit 1
-fi
-
-selected=$(
-  printf '%s\n' "${projects[@]}" |
-    sort -u |
-    fzf --prompt="Project > " --height=60% --reverse
-) || exit 0
-
-selected=$(realpath "$selected")
-relative="${selected#"$HOME"/}"
-
-# Readable name + path hash to prevent collisions.
-safe_name=$(printf '%s' "$relative" | sed 's/[^[:alnum:]_-]/-/g')
-path_hash=$(printf '%s' "$selected" | sha256sum | cut -c1-8)
-session_name="${safe_name}-${path_hash}"
-
-if ! tmux has-session -t "=$session_name" 2>/dev/null; then
-  tmux new-session -d -s "$session_name" -c "$selected"
-fi
-
-if [[ -n "${TMUX:-}" ]]; then
-  tmux switch-client -t "=$session_name"
+if [[ $# -eq 1 ]]; then
+    selected=$1
 else
-  tmux attach-session -t "=$session_name"
+    selected=$(
+        for dir in "$HOME/projects" "$HOME/hyperframes" "$HOME/nixos-setup"; do
+            [[ -d "$dir" ]] || continue
+            find "$dir" -mindepth 1 -maxdepth 1 -type d
+        done | fzf || true
+    )
+fi
+
+[[ -n "${selected:-}" ]] || exit 0
+
+selected=$(realpath -e -- "$selected")
+[[ -d "$selected" ]] || exit 1
+
+project_name=$(basename "$selected" | tr -c '[:alnum:]_-' '_')
+project_hash=$(printf '%s' "$selected" | sha256sum)
+selected_name="${project_name}-${project_hash%% *}"
+
+if ! tmux has-session -t "=$selected_name" 2>/dev/null; then
+    tmux new-session -ds "$selected_name" -c "$selected"
+    tmux rename-window -t "=$selected_name:1" claude
+    tmux send-keys -t "=$selected_name:1" claude Enter
+
+    tmux new-window -t "=$selected_name:2" -n nvim -c "$selected"
+    tmux send-keys -t "=$selected_name:2" 'nvim .' Enter
+
+    tmux new-window -t "=$selected_name:3" -n scratch -c "$selected"
+fi
+
+if [[ -z "${TMUX:-}" ]]; then
+    tmux attach-session -t "=$selected_name:2"
+else
+    tmux switch-client -t "=$selected_name:2"
 fi
