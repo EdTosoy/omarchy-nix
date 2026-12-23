@@ -15,7 +15,33 @@ else
         for dir in "${PROJECT_DIRS[@]}"; do
             [[ -d "$dir" ]] || continue
             find "$dir" -mindepth 1 -maxdepth 1 -type d
-        done | fzf || true
+        done | fzf \
+            --height=100% \
+            --layout=reverse \
+            --border \
+            --preview-window='right,55%,border-left' \
+            --preview '
+                dir={}
+                printf "\033[1;36mPROJECT\033[0m\n%s\n\n" "$dir"
+
+                if git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+                    printf "\033[1;36mGIT BRANCH\033[0m\n"
+                    git -C "$dir" branch --show-current
+
+                    printf "\n\033[1;36mGIT STATUS\033[0m\n"
+                    status=$(git -C "$dir" status --short)
+                    if [[ -n "$status" ]]; then
+                        printf "%s\n" "$status"
+                    else
+                        printf "Clean working tree\n"
+                    fi
+                else
+                    printf "Not a Git repository\n"
+                fi
+
+                printf "\n\033[1;36mCONTENTS\033[0m\n"
+                find "$dir" -mindepth 1 -maxdepth 1 -printf "  %f\n" | sort | head -30
+            ' || true
     )
 fi
 
@@ -27,20 +53,35 @@ selected=$(realpath -e -- "$selected")
 project_name=$(basename "$selected" | tr -c '[:alnum:]_-' '_')
 project_hash=$(printf '%s' "$selected" | sha256sum)
 selected_name="${project_name}-${project_hash%% *}"
+session="=$selected_name"
 
-if ! tmux has-session -t "=$selected_name" 2>/dev/null; then
-    tmux new-session -ds "$selected_name" -c "$selected"
-    tmux rename-window -t "=$selected_name:1" claude
-    tmux send-keys -t "=$selected_name:1" claude Enter
+ensure_window() {
+    local name=$1
+    local command=${2:-}
 
-    tmux new-window -t "=$selected_name:2" -n nvim -c "$selected"
-    tmux send-keys -t "=$selected_name:2" 'nvim .' Enter
+    if ! tmux list-windows -t "$session" -F '#{window_name}' |
+        grep -Fxq -- "$name"; then
+        tmux new-window -d -t "$session" -n "$name" -c "$selected"
 
-    tmux new-window -t "=$selected_name:3" -n scratch -c "$selected"
+        if [[ -n "$command" ]]; then
+            tmux send-keys -t "$session:$name" "$command" Enter
+        fi
+    fi
+}
+
+if ! tmux has-session -t "$session" 2>/dev/null; then
+    tmux new-session -d -s "$selected_name" -n claude -c "$selected"
+    tmux send-keys -t "$session:claude" claude Enter
 fi
 
+ensure_window claude claude
+ensure_window nvim 'nvim .'
+ensure_window scratch
+
+tmux select-window -t "$session:nvim"
+
 if [[ -z "${TMUX:-}" ]]; then
-    tmux attach-session -t "=$selected_name:2"
+    tmux attach-session -t "$session"
 else
-    tmux switch-client -t "=$selected_name:2"
+    tmux switch-client -t "$session"
 fi
