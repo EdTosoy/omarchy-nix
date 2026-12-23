@@ -48,3 +48,8 @@ hl.unbind("SUPER + O")
 -- Monitor navigation.
 o.rebind("SUPER + LEFT", "Focus previous monitor", hl.dsp.focus({ monitor = "-1" }))
 o.rebind("SUPER + RIGHT", "Focus next monitor", hl.dsp.focus({ monitor = "+1" }))
+
+-- Toggle Real Programmer Dvorak / US QWERTY.
+o.bind("CTRL + SUPER + ALT + SHIFT + RIGHT", "Toggle keyboard layout", "toggle-keyboard-layout")
+
+o.bind("CTRL + SUPER + K", "Show keybindings", "omarchy-menu-keybindings")

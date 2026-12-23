@@ -15,7 +15,6 @@
     ./programs/ghostty.nix
     ./programs/qutebrowser.nix
     ./programs/hidden-apps.nix
-    ./programs/claude-code.nix
     ./xkb.nix
     ./hyprland.nix
     ./cursor.nix
