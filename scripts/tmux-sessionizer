@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+PROJECT_DIRS=(
+    "$HOME/projects"
+    "$HOME/dev-config"
+    "$HOME/hyperframes"
+    "$HOME/nixos-setup"
+)
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
     selected=$(
-        for dir in "$HOME/projects" "$HOME/hyperframes" "$HOME/nixos-setup"; do
+        for dir in "${PROJECT_DIRS[@]}"; do
             [[ -d "$dir" ]] || continue
             find "$dir" -mindepth 1 -maxdepth 1 -type d
         done | fzf || true
