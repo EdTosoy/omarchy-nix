@@ -6,6 +6,7 @@ PROJECT_DIRS=(
     "$HOME/dev-config"
     "$HOME/hyperframes"
     "$HOME/nixos-setup"
+    "$HOME/projects/exercism"
 )
 
 if [[ $# -eq 1 ]]; then
