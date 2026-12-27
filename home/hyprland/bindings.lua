@@ -53,3 +53,7 @@ o.rebind("SUPER + RIGHT", "Focus next monitor", hl.dsp.focus({ monitor = "+1" })
 o.bind("CTRL + SUPER + ALT + SHIFT + RIGHT", "Toggle keyboard layout", "toggle-keyboard-layout")
 
 o.bind("CTRL + SUPER + K", "Show keybindings", "omarchy-menu-keybindings")
+
+-- Browsers.
+o.rebind("SUPER + SHIFT + RETURN", "Open qutebrowser", "qutebrowser-clean")
+o.rebind("SUPER + SHIFT + B", "Open default browser", "xdg-open about:blank")

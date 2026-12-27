@@ -5,14 +5,12 @@
     qutebrowser
   ];
 
-  home.file.".config/qutebrowser/config.py".source =
-    ../../config/qutebrowser/config.py;
+  home.file.".config/qutebrowser/config.py".source = ../../config/qutebrowser/config.py;
 
   home.file.".local/share/qutebrowser-clean/data/greasemonkey".source =
     ../../config/qutebrowser/greasemonkey;
 
-  home.file.".config/qutebrowser/styles".source =
-    ../../config/qutebrowser/styles;
+  home.file.".config/qutebrowser/styles".source = ../../config/qutebrowser/styles;
 
   home.file.".local/bin/qutebrowser-clean".text = ''
     #!/usr/bin/env bash
