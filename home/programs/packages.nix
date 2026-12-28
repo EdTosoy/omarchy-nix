@@ -6,5 +6,6 @@
     tree
     fzf
     zoxide
+    pnpm
   ];
 }
