@@ -1,3 +1,6 @@
+from pathlib import Path
+import tomllib
+
 from PyQt6.QtCore import QUrl
 from qutebrowser.api import interceptor
 
@@ -9,34 +12,80 @@ c.qt.args = [
 ]
 
 # -------------------------
-# GitHub Dark Dimmed × VSCode
+# Omarchy theme palette
 # -------------------------
 
-BG = "#22272e"
-SURFACE = "#1c2128"
-INSET = "#2d333b"
-BORDER = "#6d737a"
+# Read the active Omarchy theme at browser startup. Keep GitHub Dark Dimmed
+# defaults so qutebrowser remains usable before the first Omarchy theme switch.
+DEFAULT_PALETTE = {
+    "background": "#22272e",
+    "dark_background": "#1c2128",
+    "darker_background": "#181e25",
+    "lighter_background": "#2d333b",
+    "foreground": "#adbac7",
+    "dark_foreground": "#768390",
+    "light_foreground": "#cdd9e5",
+    "bright_foreground": "#e6edf3",
+    "muted": "#636e7b",
+    "accent": "#539bf5",
+    "blue": "#539bf5",
+    "selection": "#264466",
+    "red": "#f47067",
+    "yellow": "#daaa3f",
+    "green": "#57ab5a",
+    "cyan": "#39c5cf",
+    "orange": "#cc6b2c",
+    "magenta": "#b083f0",
+}
 
-FG = "#adbac7"
-FG_MUTE = "#768390"
-FG_BRT = "#cdd9e5"
 
-BLUE = "#539bf5"
-BLUE_BG = "#264466"
+def load_omarchy_palette():
+    palette = DEFAULT_PALETTE.copy()
+    palette_path = (
+        Path.home() / ".local/state/omarchy/current/theme/colors.toml"
+    )
 
-GREEN = "#57ab5a"
+    try:
+        with palette_path.open("rb") as palette_file:
+            active_palette = tomllib.load(palette_file)
+    except (OSError, tomllib.TOMLDecodeError):
+        return palette
+
+    for key in palette:
+        value = active_palette.get(key)
+        if isinstance(value, str) and len(value) == 7 and value.startswith("#"):
+            palette[key] = value
+
+    return palette
+
+
+PALETTE = load_omarchy_palette()
+
+BG = PALETTE["background"]
+SURFACE = PALETTE["dark_background"]
+RAISED = PALETTE["lighter_background"]
+BORDER = PALETTE["dark_foreground"]
+
+FG = PALETTE["foreground"]
+FG_MUTE = PALETTE["dark_foreground"]
+FG_BRT = PALETTE["light_foreground"]
+
+BLUE = PALETTE["accent"]
+BLUE_BG = PALETTE["selection"]
+
+GREEN = PALETTE["green"]
 GREEN_BG = "#1f3325"
 
-YELLOW = "#daaa3f"
+YELLOW = PALETTE["yellow"]
 YELLOW_BG = "#2f2411"
 
-RED = "#f47067"
+RED = PALETTE["red"]
 RED_BG = "#351515"
 
-PURPLE = "#986ee2"
+PURPLE = PALETTE["magenta"]
 PURPLE_BG = "#211d41"
 
-ORANGE = "#cc6b2c"
+ORANGE = PALETTE["orange"]
 
 # -------------------------
 # Statusbar
@@ -51,7 +100,7 @@ c.colors.statusbar.insert.fg = FG_BRT
 c.colors.statusbar.passthrough.bg = PURPLE_BG
 c.colors.statusbar.passthrough.fg = FG_BRT
 
-c.colors.statusbar.command.bg = INSET
+c.colors.statusbar.command.bg = RAISED
 c.colors.statusbar.command.fg = FG
 
 c.colors.statusbar.caret.bg = PURPLE_BG
@@ -73,12 +122,12 @@ c.colors.statusbar.url.hover.fg = BLUE
 # Tabs
 # -------------------------
 
-c.colors.tabs.bar.bg = INSET
+c.colors.tabs.bar.bg = RAISED
 
-c.colors.tabs.odd.bg = INSET
+c.colors.tabs.odd.bg = RAISED
 c.colors.tabs.odd.fg = FG_MUTE
 
-c.colors.tabs.even.bg = INSET
+c.colors.tabs.even.bg = RAISED
 c.colors.tabs.even.fg = FG_MUTE
 
 # VSCode-style active tab
@@ -88,10 +137,10 @@ c.colors.tabs.selected.odd.fg = FG_BRT
 c.colors.tabs.selected.even.bg = SURFACE
 c.colors.tabs.selected.even.fg = FG_BRT
 
-c.colors.tabs.pinned.odd.bg = INSET
+c.colors.tabs.pinned.odd.bg = RAISED
 c.colors.tabs.pinned.odd.fg = FG_MUTE
 
-c.colors.tabs.pinned.even.bg = INSET
+c.colors.tabs.pinned.even.bg = RAISED
 c.colors.tabs.pinned.even.fg = FG_MUTE
 
 c.colors.tabs.pinned.selected.odd.bg = SURFACE
@@ -125,7 +174,7 @@ c.colors.completion.odd.bg = BG
 c.colors.completion.even.bg = SURFACE
 
 # GitHub uses muted section labels
-c.colors.completion.category.bg = INSET
+c.colors.completion.category.bg = RAISED
 c.colors.completion.category.fg = FG_MUTE
 
 c.colors.completion.category.border.top = BORDER
@@ -177,7 +226,7 @@ c.content.javascript.log_message.excludes["userscript:_qute_js"] = [
 # Webpage background
 # -------------------------
 
-c.colors.webpage.bg = "#fff"
+c.colors.webpage.bg = BG
 
 c.colors.webpage.darkmode.enabled = False
 c.colors.webpage.preferred_color_scheme = "dark"

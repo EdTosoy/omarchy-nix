@@ -32,6 +32,9 @@ The goal is to keep my Linux environment minimal, consistent, and maintainable w
 
 ```text
 omarchy-nix/
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── config/
 │   ├── qutebrowser/
 │   │   ├── config.py
@@ -39,6 +42,8 @@ omarchy-nix/
 │   │   └── styles/
 │   └── tmux/
 │       └── tmux.conf
+├── docs/
+│   └── application-theme-integration.md
 ├── home/
 │   ├── default.nix
 │   ├── cursor.nix
@@ -59,6 +64,10 @@ omarchy-nix/
 ├── flake.nix
 └── flake.lock
 ```
+
+## Application theme integration
+
+Application color ownership and integration points are documented in [docs/application-theme-integration.md](docs/application-theme-integration.md). Omarchy supplies the active palette; Home Manager owns personal app configuration. Ghostty and tmux already consume the generated terminal palette, Neovim uses GitHub Dark Dimmed directly, and qutebrowser reads the active Omarchy palette when it starts.
 
 ## Installation
 
