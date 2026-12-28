@@ -19,8 +19,8 @@ desktop palette.
 | Ghostty | `home/programs/ghostty.nix` | Imports Omarchy's generated `ghostty.conf` from the active theme directory. | Omarchy retints/restarts terminals during theme activation. |
 | qutebrowser | `config/qutebrowser/config.py` | Reads the active `colors.toml` at startup using Python's standard-library `tomllib`; GitHub Dark Dimmed values are the fallback. | Restart qutebrowser after switching Omarchy themes. |
 | Neovim | `nvim/lua/plugins/colorscheme.lua` (Git submodule) | Uses `projekt0n/github-nvim-theme` and the `github_dark_dimmed` colorscheme. | Neovim keeps its current colorscheme; restart or run the colorscheme command if changing it manually. |
-| tmux | `config/tmux/tmux.conf` | Uses terminal ANSI roles (`blue`, `brightblack`, `brightwhite`, and related names), so Ghostty's generated palette supplies the actual colors. | Omarchy runs its tmux retint command during theme activation. |
-| Starship | `home/programs/starship.nix` | Uses named terminal colors rather than a second hex palette. Those ANSI colors come from Ghostty's active palette. | New prompts use the current terminal palette. |
+| tmux | `config/tmux/tmux.conf` | Uses terminal ANSI roles (`blue`, `brightblack`, `black`, and related names), so Ghostty's generated palette supplies the actual colors. | Omarchy runs its tmux retint command during theme activation. |
+| Starship | `home/programs/starship.nix` | Uses named terminal colors rather than a second hex palette. Those ANSI colors come from Ghostty's active palette; prompt and Git status colors now follow semantic roles. | New prompts use the current terminal palette. |
 | fzf / sessionizer | `scripts/tmux-sessionizer` | Uses ANSI terminal colors for headings; it inherits Ghostty's palette. | Inherits the palette from the terminal when launched. |
 
 ## Palette roles
@@ -62,9 +62,8 @@ do not introduce unrelated accent colors.
 
 ## Planned follow-up
 
-1. Review Starship's semantic use of colors. Branch names and commit hashes are
-   metadata, not success or warning states; reserve green, yellow and red for
-   actual status.
+1. Verify the revised Starship prompt in a real terminal, especially the
+   per-state Git status indicators and the neutral branch / commit labels.
 2. Review Neovim's custom highlight overrides (Visual and mini.statusline) for
    consistency with the active Omarchy tokens while preserving the existing
    GitHub Dark Dimmed colorscheme.
