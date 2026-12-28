@@ -32,6 +32,9 @@ The goal is to keep my Linux environment minimal, consistent, and maintainable w
 
 ```text
 omarchy-nix/
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── config/
 │   ├── qutebrowser/
 │   │   ├── config.py
@@ -39,6 +42,8 @@ omarchy-nix/
 │   │   └── styles/
 │   └── tmux/
 │       └── tmux.conf
+├── docs/
+│   └── application-theme-integration.md
 ├── home/
 │   ├── default.nix
 │   ├── cursor.nix
