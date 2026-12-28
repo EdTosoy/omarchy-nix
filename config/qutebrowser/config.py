@@ -85,7 +85,7 @@ RED_BG = "#351515"
 PURPLE = PALETTE["magenta"]
 PURPLE_BG = "#211d41"
 
-ORANGE = PALETTE["orange"}
+ORANGE = PALETTE["orange"]
 
 # -------------------------
 # Statusbar
