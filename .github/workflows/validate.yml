@@ -1,0 +1,22 @@
+name: Validate application configuration
+
+on:
+  push:
+    paths:
+      - "config/qutebrowser/**"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "config/qutebrowser/**"
+      - ".github/workflows/validate.yml"
+
+jobs:
+  qutebrowser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check qutebrowser configuration syntax
+        run: python -m py_compile config/qutebrowser/config.py
